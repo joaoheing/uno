@@ -392,7 +392,7 @@ stages:
 - stage: runtime_tests_skia_linux_nativeaot
   displayName: Tests - Desktop Linux (NativeAOT)
   # Master only, builds included: each NativeAOT publish takes longer than the portable JIT build.
-  condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+  condition: succeeded() # TEMP: run on this PR to validate; revert before merging
   dependsOn:
     - Setup
 
@@ -483,7 +483,7 @@ stages:
 - stage: runtime_tests_skia_macos_nativeaot
   displayName: Tests - Desktop macOS (NativeAOT)
   # Master only, builds included: each NativeAOT publish takes longer than the portable JIT build.
-  condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+  condition: succeeded() # TEMP: run on this PR to validate; revert before merging
   dependsOn:
     - Setup
 
